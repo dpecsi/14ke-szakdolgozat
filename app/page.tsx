@@ -1,6 +1,6 @@
 "use client";
 
-import { User } from "@/prisma/types";
+import { UserFields as User } from "@/data/models/user";
 import axios from "axios";
 import dayjs from "dayjs";
 import { SunMoon } from "lucide-react";
@@ -93,7 +93,7 @@ export default function HomePage() {
             onClick={testDb}
             disabled={loading}
           >
-            DB teszt{!loading || (<span className="loading loading-spinner loading-xs"></span>)}
+            DB teszt{!loading || <span className="loading loading-xs loading-spinner"></span>}
           </button>
         </div>
       </div>

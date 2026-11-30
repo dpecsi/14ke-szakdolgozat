@@ -149,3 +149,6 @@ mongodb/
 prisma/contract.d.ts
 prisma/contract.json
 migrations/
+
+# sequelize files
+**/*.db
