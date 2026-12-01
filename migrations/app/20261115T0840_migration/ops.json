@@ -1,0 +1,145 @@
+[
+  {
+    "id": "validator.users.update",
+    "label": "Update validator on users (changed: _id, updatedAt; added: email)",
+    "operationClass": "widening",
+    "precheck": [
+      {
+        "description": "collection users exists",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "field",
+          "field": "name",
+          "op": "$eq",
+          "value": "users"
+        },
+        "expect": "exists",
+        "object": "collection \"users\""
+      }
+    ],
+    "execute": [
+      {
+        "description": "modify users",
+        "command": {
+          "kind": "collMod",
+          "collection": "users",
+          "validator": {
+            "$jsonSchema": {
+              "additionalProperties": false,
+              "bsonType": "object",
+              "properties": {
+                "_id": {
+                  "bsonType": "objectId"
+                },
+                "createdAt": {
+                  "bsonType": "date"
+                },
+                "email": {
+                  "bsonType": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "name": {
+                  "bsonType": "string"
+                },
+                "updatedAt": {
+                  "bsonType": [
+                    "null",
+                    "date"
+                  ]
+                },
+                "username": {
+                  "bsonType": "string"
+                }
+              },
+              "required": [
+                "_id",
+                "createdAt",
+                "name",
+                "username"
+              ]
+            }
+          },
+          "validationLevel": "strict",
+          "validationAction": "error"
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "validator applied on users",
+        "source": {
+          "kind": "listCollections"
+        },
+        "filter": {
+          "kind": "and",
+          "exprs": [
+            {
+              "kind": "field",
+              "field": "name",
+              "op": "$eq",
+              "value": "users"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationLevel",
+              "op": "$eq",
+              "value": "strict"
+            },
+            {
+              "kind": "field",
+              "field": "options.validationAction",
+              "op": "$eq",
+              "value": "error"
+            },
+            {
+              "kind": "field",
+              "field": "options.validator.$jsonSchema",
+              "op": "$eq",
+              "value": {
+                "additionalProperties": false,
+                "bsonType": "object",
+                "properties": {
+                  "_id": {
+                    "bsonType": "objectId"
+                  },
+                  "createdAt": {
+                    "bsonType": "date"
+                  },
+                  "email": {
+                    "bsonType": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "name": {
+                    "bsonType": "string"
+                  },
+                  "updatedAt": {
+                    "bsonType": [
+                      "null",
+                      "date"
+                    ]
+                  },
+                  "username": {
+                    "bsonType": "string"
+                  }
+                },
+                "required": [
+                  "_id",
+                  "createdAt",
+                  "name",
+                  "username"
+                ]
+              }
+            }
+          ]
+        },
+        "expect": "exists"
+      }
+    ]
+  }
+]

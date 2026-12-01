@@ -1,5 +1,6 @@
 import path from "path";
-import { Sequelize } from "sequelize";
+import { Options, Sequelize } from "sequelize";
+import config from "./config.json" with { type: "json" };
 
 export async function isConnectionOpen(sequelize: Sequelize) {
   try {
@@ -12,11 +13,7 @@ export async function isConnectionOpen(sequelize: Sequelize) {
   }
 }
 
-const createDb = () =>
-  new Sequelize({
-    storage: path.join("data", "data.db"),
-    dialect: "sqlite",
-  });
+const createDb = () => new Sequelize(config as Options);
 
 const globalForDb = globalThis as unknown as { db?: Sequelize };
 if (!globalForDb.db || !isConnectionOpen(globalForDb.db)) {

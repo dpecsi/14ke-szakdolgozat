@@ -1,6 +1,7 @@
-import User, { UserFields } from "@/data/models/user";
+import User from "@/data/models/user";
+import { User as UserType } from "@/data/types";
 
-const users: UserFields[] = [
+const users: UserType[] = [
   { email: "alice@example.com", firstName: "Alice", lastName: "Anders" },
   { email: "bob@example.com", firstName: "Bob", lastName: "Biggs" },
   { email: "carol@example.com", firstName: "Carol", lastName: "Vorderman" },

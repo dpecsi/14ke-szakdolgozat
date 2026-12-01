@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  serverExternalPackages: ["@prisma/orm-mongo", "sequelize"],
+  serverExternalPackages: ["sequelize"],
 };
 
 export default nextConfig;

@@ -45,7 +45,7 @@ A program eredetileg az alábbi táblákkal rendelkezett, ebből indultunk ki, e
 ## Forrásjelölés
 
 - `.vscode` mappa, `package.json`, `next.config.ts`, `prettier.config.cjs` tartalma: https://github.com/nits68/next-frontend-starter
-- `prisma` mappa, `tsconfig.json`, `prisma.config.ts`, `package.json` tartalma: https://github.com/nits68/next-backend-starter8
+- `tsconfig.json`, `package.json` tartalma: https://github.com/nits68/next-backend-starter8
 
 # Minden jog fenntartva!
 

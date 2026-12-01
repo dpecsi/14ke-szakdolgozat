@@ -142,13 +142,6 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
 
-# MongoDB binaries and database
-mongodb/
-
-# Prisma auto-generated files
-prisma/contract.d.ts
-prisma/contract.json
-migrations/
-
 # sequelize files
 **/*.db
+!data/migrations/

@@ -1,11 +1,10 @@
 import { Umzug, SequelizeStorage } from "umzug";
-import { Sequelize } from "sequelize";
+import { Options, Sequelize } from "sequelize";
 import path from "path";
 import fs from "fs";
-const sequelize = new Sequelize({
-  storage: path.join(process.cwd(), "data", "data.db"),
-  dialect: "sqlite",
-});
+import config from "./data/config.json" with { type: "json" };
+
+const sequelize = new Sequelize(config as Options);
 const migrations = path.join("data", "migrations");
 export const migrator = new Umzug({
   migrations: {
