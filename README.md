@@ -1,11 +1,24 @@
 # 14.KE szakdolgozat
 
-Szolgálati jegy követő program
+Szolgálati jegy (ticket) követő program
 
 ## Készítette
 
 - Pécsi Dániel
 - Tóth Krisztián
+
+## A projekt telepítése
+
+Az alábbi lépéseket meg kell előznie egy `.env` fájl létrehozásnak amelyben a `.env.example` áll segítségre.
+
+1. Adatbázis előkészítése: `npm run db:setup`
+2. Adatbázis feltöltése táblákkal: `npm run migrate`
+3. Adatok betöltése adatbázisba: `npm run db:seed`
+4. Futtatási módok
+   1. Önálló programként telepítés: `npm run build`
+      - A létrehozott program a `.next/standalone` mappában található meg
+   2. Fejlesztői környezetben tesztelés: `npm run dev`
+      - Elérhető a `localhost:8080` web címen
 
 ## Eredeti felépítés (kiinduló pont)
 
