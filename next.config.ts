@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   serverExternalPackages: ["sequelize"],
+  output: "standalone",
 };
 
 export default nextConfig;

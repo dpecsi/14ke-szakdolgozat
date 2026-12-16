@@ -1,6 +1,6 @@
 import path from "path";
 import { Options, Sequelize } from "sequelize";
-import config from "./config.json" with { type: "json" };
+import config from "./config";
 
 export async function isConnectionOpen(sequelize: Sequelize) {
   try {

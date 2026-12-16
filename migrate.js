@@ -1,8 +1,7 @@
 require("ts-node/register");
-const { migrator } = require("./umzug");
+const { migrator, setup } = require("./umzug");
 if (process.argv[2] && process.argv[2].toLowerCase() == "setup") {
-  migrator.options.context.sync();
-  console.log("DB setup");
+  setup();
   return;
 }
 if (require.main === module) {
