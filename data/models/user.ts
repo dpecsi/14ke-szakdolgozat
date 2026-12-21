@@ -26,5 +26,6 @@ User.init(
   },
   {
     sequelize, // passing the `sequelize` instance is required
+    tableName: "users",
   },
 );

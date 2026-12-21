@@ -4,7 +4,7 @@
     "private": true,
     "scripts": {
         "dev": "next dev -p 8080",
-        "build": "next build",
+        "build": "next build && tsx scripts/copy-standalone.ts",
         "start": "next start",
         "migration:pending": "node migrate pending",
         "migration:status": "node migrate executed",

@@ -1,6 +1,6 @@
 "use client";
 
-import { UserFields as User } from "@/data/models/user";
+import { User } from "@/data/types";
 import axios from "axios";
 import dayjs from "dayjs";
 import { SunMoon } from "lucide-react";
@@ -31,7 +31,7 @@ export default function HomePage() {
         // console.log(error.response.status, error.response.data.message);
         if (error.response) toast.error(`Hiba: ${error.response.data.message}`);
       } else {
-        console.trace(error);
+        console.error(error);
         toast.error("Ismeretlen hiba történt!");
       }
     }
@@ -56,7 +56,7 @@ export default function HomePage() {
         // console.log(error.response.status, error.response.data.message);
         if (error.response) toast.error(`Hiba: ${error.response.data.message}`);
       } else {
-        console.trace(error);
+        console.error(error);
         toast.error("Ismeretlen hiba történt!");
       }
     } finally {

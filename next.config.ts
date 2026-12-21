@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  serverExternalPackages: ["sequelize"],
+  serverExternalPackages: ["sequelize", "dotenv"],
   output: "standalone",
 };
 
