@@ -1,3 +1,4 @@
+import db from "@/data/db";
 import User from "@/data/models/user";
 import { User as UserType } from "@/data/types";
 
@@ -10,13 +11,21 @@ const users: UserType[] = [
 let pendingSeed: Promise<void> | undefined;
 
 async function runSeed(): Promise<void> {
-  for (const user of users) {
-    await User.findOrCreate({
-      where: {
-        email: user.email,
-      },
-      defaults: user,
-    });
+  const transaction = await db.transaction();
+  try {
+    for (const user of users) {
+      await User.findOrCreate({
+        where: {
+          email: user.email,
+        },
+        defaults: user,
+        transaction,
+      });
+    }
+    await transaction.commit();
+  } catch (err) {
+    await transaction.rollback();
+    throw err;
   }
 }
 
