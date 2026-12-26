@@ -2,7 +2,7 @@ import { db as sequelize } from "@/data/db";
 import { AutoIncrement, Column, DataType, Model, PrimaryKey, Table } from "sequelize-typescript";
 
 @Table({
-  tableName: "users",
+  tableName: "Users",
   deletedAt: false,
 })
 export default class User extends Model {
