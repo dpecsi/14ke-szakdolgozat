@@ -1,5 +1,5 @@
-import path from "path";
-import { Options, Sequelize } from "sequelize";
+import "reflect-metadata";
+import { SequelizeOptions, Sequelize } from "sequelize-typescript";
 import config from "./config";
 
 export async function isConnectionOpen(sequelize: Sequelize) {
@@ -13,7 +13,7 @@ export async function isConnectionOpen(sequelize: Sequelize) {
   }
 }
 
-const createDb = () => new Sequelize(config as Options);
+const createDb = () => new Sequelize(config as SequelizeOptions);
 
 const globalForDb = globalThis as unknown as { db?: Sequelize };
 if (!globalForDb.db || !isConnectionOpen(globalForDb.db)) {

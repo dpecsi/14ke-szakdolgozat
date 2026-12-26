@@ -1,31 +1,29 @@
 import { db as sequelize } from "@/data/db";
-import { DataTypes, Model } from "sequelize";
+import { AutoIncrement, Column, DataType, Model, PrimaryKey, Table } from "sequelize-typescript";
 
+@Table({
+  tableName: "users",
+  deletedAt: false,
+})
 export default class User extends Model {
+  @PrimaryKey
+  @AutoIncrement
+  @Column
   declare id?: number;
+
+  @Column
   declare firstName?: string;
+
+  @Column
   declare lastName?: string;
+
+  @Column
   declare email?: string;
+
+  declare createdAt?: Date;
+  declare updatedAt?: Date;
+  declare deletedAt: never;
+  declare version: never;
 }
-User.init(
-  {
-    id: {
-      type: DataTypes.INTEGER,
-      autoIncrement: true,
-      primaryKey: true,
-    },
-    firstName: {
-      type: new DataTypes.STRING(),
-    },
-    lastName: {
-      type: new DataTypes.STRING(),
-    },
-    email: {
-      type: new DataTypes.STRING(),
-    },
-  },
-  {
-    sequelize, // passing the `sequelize` instance is required
-    tableName: "users",
-  },
-);
+
+sequelize.addModels([User]);
