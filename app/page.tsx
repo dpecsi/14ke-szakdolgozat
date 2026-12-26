@@ -1,6 +1,6 @@
 "use client";
 
-import { User } from "@/data/types";
+import { TicketSequence } from "@/data/types";
 import axios from "axios";
 import dayjs from "dayjs";
 import { SunMoon } from "lucide-react";
@@ -40,13 +40,13 @@ export default function HomePage() {
   const testDb = async () => {
     setLoading(true);
     try {
-      const resp = await axios.get<{ users: User[] }>("/api/users", {
+      const resp = await axios.get<{ sequences: TicketSequence[] }>("/api/sequences", {
         timeout: 5_000,
         transitional: {
           clarifyTimeoutError: true,
         },
       });
-      toast.success(`${resp.data.users.length} db felhasználó beolvasva!`);
+      toast.success(`${resp.data.sequences.length} db sor számláló beolvasva!`);
     } catch (error) {
       if (axios.isAxiosError<{ message: string }>(error)) {
         if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
