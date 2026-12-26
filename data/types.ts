@@ -12,7 +12,7 @@ type ModelFields<T, Base = Model> = {
   ]: T[K];
 } & {};
 
-import type TicketSequenceModel from "./models/01-sequence";
+import type TicketSequenceModel from "./models/sequence";
 export type TicketSequence = ModelFields<TicketSequenceModel>;
 
 import type UserModel from "./models/user";

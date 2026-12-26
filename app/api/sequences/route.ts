@@ -1,6 +1,6 @@
 import db from "@/data/db";
-import Sequence from "@/data/models/01-sequence";
-import { seed as sequenceSeed } from "@/data/seeders/sequence";
+import Sequence from "@/data/models/sequence";
+import { seed as sequenceSeed } from "@/data/seeders/01-sequence";
 import { NextRequest, NextResponse } from "next/server";
 import { ConnectionError } from "sequelize";
 

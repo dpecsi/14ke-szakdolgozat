@@ -1,5 +1,5 @@
 import db from "@/data/db";
-import TicketSequence from "@/data/models/01-sequence";
+import TicketSequence from "@/data/models/sequence";
 import { TicketSequence as SequenceType } from "@/data/types";
 
 const sequences: SequenceType[] = [
