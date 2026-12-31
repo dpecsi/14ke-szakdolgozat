@@ -1,6 +1,6 @@
 "use client";
 
-import { TicketSequence } from "@/data/types";
+import { TicketSequence } from "@/data/types-generated";
 import axios from "axios";
 import dayjs from "dayjs";
 import { SunMoon } from "lucide-react";

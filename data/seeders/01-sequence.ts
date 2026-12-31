@@ -1,6 +1,6 @@
 import db from "@/data/db";
 import TicketSequence from "@/data/models/sequence";
-import { TicketSequence as SequenceType } from "@/data/types";
+import { TicketSequence as SequenceType } from "@/data/types-generated";
 
 const sequences: SequenceType[] = [
   { year: 2024, last_id: 53 },

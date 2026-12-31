@@ -1,6 +1,6 @@
 import db from "@/data/db";
 import User from "@/data/models/user";
-import { User as UserType } from "@/data/types";
+import { User as UserType } from "@/data/types-generated";
 
 const users: UserType[] = [
   { email: "alice@example.com", firstName: "Alice", lastName: "Anders" },

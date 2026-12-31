@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const MODELS_DIR = path.resolve("./data/models"); // Adjust to your models folder
-const OUTPUT_FILE = path.resolve("./data/types.ts");
+const OUTPUT_FILE = path.resolve("./data/types-generated.ts");
 
 // Read all .ts files in the models directory (excluding index.ts and test/d.ts files)
 const files = fs
