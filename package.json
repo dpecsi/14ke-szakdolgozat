@@ -13,6 +13,7 @@
         "migrate:create": "node migrate create --name",
         "db:setup": "node migrate setup",
         "db:seed": "tsx scripts/seed.ts",
+        "db:generate-models": "tsx scripts/generate-models.ts",
         "generate:types": "tsx scripts/generate-types.ts",
         "lint": "eslint",
         "lint:fix": "eslint --fix",
